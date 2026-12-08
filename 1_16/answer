@@ -1,0 +1,3 @@
+Live URL: https://hkakabaev-hello-webapp.onrender.com
+
+I deployed the containerized web application image (hkakabaev/hello-webapp:latest) from Docker Hub to Render on the Free tier, verified that port 8080 was detected and the service became live, and confirmed the application responds in the browser.
