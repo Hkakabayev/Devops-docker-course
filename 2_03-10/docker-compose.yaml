@@ -7,8 +7,13 @@ services:
     environment:
       - REQUEST_ORIGIN=http://localhost:5000
       - REDIS_HOST=redis
+      - POSTGRES_HOST=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DATABASE=postgres
     depends_on:
       - redis
+      - postgres
 
   frontend:
     image: hkakabaev/example-frontend
@@ -21,6 +26,14 @@ services:
     image: redis
     volumes:
       - redis_data:/data
+
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
 
 volumes:
   redis_data:
