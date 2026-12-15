@@ -1,10 +1,14 @@
 services:
   backend:
     image: hkakabaev/example-backend
+    restart: unless-stopped
     ports:
       - 8080:8080
     environment:
       - REQUEST_ORIGIN=http://localhost:5000
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
 
   frontend:
     image: hkakabaev/example-frontend
@@ -12,3 +16,11 @@ services:
       - 5000:5000
     environment:
       - REACT_APP_BACKEND_URL=http://localhost:8080
+
+  redis:
+    image: redis
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
